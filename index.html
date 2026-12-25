@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 1 · Индивидуальные занятия · BezUchebnika</title>
+<meta name="claude:search" content="Интерактивная домашка по английскому: to be и пять времён (Present Simple, Present Continuous, Past Simple, Past Continuous, Present Perfect). Ученик раскрывает скобки в смешанных заданиях, задаёт вопросы, находит ошибки с мгновенной проверкой. Светло-серые карточки, чёрные плашки заданий, прогресс сверху, результат отправляется преподавателю в Телеграм. Грамматический дрилл, рабочая тетрадь, тренажёр времён.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,700;1,400;1,700&family=PT+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:#E4E8ED}
+body{color:#1A1A1A;font-family:"PT Sans",Arial,sans-serif;font-size:17px;line-height:1.5;padding-inline:16px;padding-block:0 48px;margin:0}
+.wrap{max-width:640px;margin:0 auto}
+h1,h2,h3,.voice{font-family:"PT Serif",Georgia,serif;font-style:italic;font-weight:700;line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid #85B7EB;outline-offset:2px}
+
+.top{position:sticky;top:0;z-index:5;background:#E4E8ED;margin-inline:-16px;padding:0 16px;border-bottom:1.5px solid #C3CAD3}
+.plate{background:#1A1A1A;margin-inline:-16px;padding:14px 16px 16px;margin-bottom:12px}
+.toprow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.week{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#B8C0CA}
+.count{font-size:14px;color:#FFFFFF;font-variant-numeric:tabular-nums}
+.track{height:8px;background:#3A3F46;border-radius:4px;overflow:hidden}
+.fill{height:100%;width:0;overflow:hidden;transition:width .5s ease}
+.fill i{display:block;height:100%;width:min(calc(100vw - 32px),640px);background:linear-gradient(90deg,#85B7EB 0%,#85B7EB 25%,#9FB0D8 45%,#D19A8C 65%,#E67E56 82%,#E8542E 100%)}
+.tabs{display:flex;gap:4px;align-items:flex-end;margin-bottom:-1.5px}
+.tab{flex:1;background:#D3D9E0;border:1.5px solid #D5DAE0;border-bottom:0;border-radius:12px 12px 0 0;padding:10px 2px 9px;font-size:15px;font-weight:700;cursor:pointer;color:#6B7480}
+.tab:hover{color:#1A1A1A}
+.tab[aria-selected="true"]{background:#E4E8ED;color:#1A1A1A;padding-top:13px;border-color:#B9C1CB;border-bottom:1.5px solid #E4E8ED}
+
+.panel{display:flex;flex-direction:column;gap:16px;padding-top:20px}
+.card{background:#FFFFFF;border-radius:14px;padding:20px 18px;box-shadow:0 1px 2px rgba(20,30,45,.06),0 4px 14px rgba(20,30,45,.05);display:flex;flex-direction:column;gap:12px;min-width:0}
+.task-head{background:#1A1A1A;color:#FFFFFF}
+.task-head p{color:#D5DAE0}
+.task-head b{color:#FFFFFF}
+.tnum{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#85B7EB;font-weight:700}
+.task-head h1{font-size:32px}
+.task-head h2{font-size:28px}
+.hint{font-size:15px;color:#6B7480}
+.qnum{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#6B7480}
+.slabel{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#6B7480}
+
+/* Fill-in items */
+.items{display:flex;flex-direction:column;gap:0}
+.item{padding:12px 0;border-top:1px solid #EEF1F4;display:flex;flex-direction:column;gap:6px}
+.item:first-child{border-top:0;padding-top:0}
+.line{font-size:18px;line-height:2.1}
+.n{color:#9AA3AD;font-size:14px;margin-right:6px;font-variant-numeric:tabular-nums}
+.base{color:#6B7480;font-style:italic;font-size:.9em;white-space:nowrap}
+.gi{display:inline-block;width:8.5em;max-width:100%;border:0;border-bottom:2px solid #1A1A1A;background:#F2F7FC;border-radius:6px 6px 0 0;padding:1px 7px;font-size:17px;line-height:1.5;vertical-align:baseline;color:#1F4E7A}
+.gi.wide{width:12.5em}
+.gi.ok{background:#E7F6EF;border-color:#5DBB93;color:#1A1A1A}
+.gi.bad{background:#FDEEE8;border-color:#F09A84;color:#8A6A62;text-decoration:line-through}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chk{border:1.5px solid #1A1A1A;background:#1A1A1A;color:#FFFFFF;border-radius:999px;padding:5px 14px;font-size:14px;font-weight:700;cursor:pointer}
+.chk:disabled{opacity:.35;cursor:default}
+.fb{font-size:15px;padding:8px 12px;background:#F2F7FC;border-radius:10px}
+.fb.good{background:#E7F6EF}
+.fb b{color:#1A1A1A}
+.fb span{display:block;color:#6B7480;font-style:italic;font-size:14px;margin-top:2px}
+.pill{border:1.5px solid #D5DAE0;background:#FFFFFF;border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer}
+.pill[aria-pressed="true"]{background:#E8F1FB;border-color:#85B7EB;color:#1F4E7A}
+
+/* Story */
+.story p{font-size:18px;line-height:2.1;margin-bottom:6px}
+
+/* Find the error */
+.err{display:flex;flex-wrap:wrap;gap:6px;font-size:18px}
+.wd{border:2px solid #D5DAE0;border-bottom-width:3px;background:#FFFFFF;border-radius:9px;padding:3px 9px;cursor:pointer}
+.wd:hover:not(:disabled){border-color:#85B7EB}
+.wd:disabled{cursor:default}
+.wd.ok{background:#E7F6EF;border-color:#7FCBA8}
+.wd.bad{background:#FDEEE8;border-color:#F2A891}
+.wd.show{border-color:#5DBB93}
+
+.ex{font-size:16px}
+.ex span{display:block;color:#6B7480;font-style:italic;font-size:14px}
+table.sample{border-collapse:collapse;width:100%;font-size:15px}
+table.sample td{padding:6px 8px;border-top:1px solid #EEF1F4;vertical-align:top}
+table.sample td:first-child{color:#6B7480;width:38%}
+
+.nav{display:flex;gap:8px;justify-content:space-between;align-items:center}
+.mixed p{font-size:18px;line-height:1.7;margin-bottom:8px}
+.keynote{font-size:15px;background:#F2F7FC;border-radius:10px;padding:10px 12px}
+
+/* Grammar */
+.rule{padding:0 0 18px;overflow:hidden;gap:12px}
+.rule>*:not(h3){margin-inline:18px}
+.rule h3{background:#1A1A1A;color:#FFFFFF;margin:0;padding:14px 18px;font-size:24px}
+.what{font-size:17px;font-weight:700}
+.form{background:#F2F4F7;border-radius:10px;padding:10px 12px;font-size:16px}
+.mark{font-size:15px;color:#4A525C}
+.trap{font-size:15px;background:#FDEDE8;border-radius:10px;padding:10px 12px}
+
+.black-btn{align-self:stretch;background:#1A1A1A;color:#FFFFFF;border:0;border-radius:14px;padding:15px 18px;font-size:17px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;display:block}
+.black-btn:hover{background:#000}
+.sendnote{font-size:14px;color:#6B7480}
+.result{background:#1A1A1A;color:#FFFFFF;padding:22px 18px;display:flex;flex-direction:column;gap:8px}
+.result .voice{font-size:24px}
+.result p{color:#D5DAE0}
+.scap{color:#E67E56;font-weight:700;font-variant-numeric:tabular-nums}
+.foot{font-size:14px;color:#6B7480;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:24px}
+.foot a{color:#1A1A1A}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="plate">
+      <div class="toprow"><span class="week">Unit 1 · Индивидуально</span><span class="count" id="count">0 из 0</span></div>
+      <div class="track" aria-hidden="true"><div class="fill" id="fill"><i></i></div></div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-drill" aria-selected="true" aria-controls="p-drill">Drill</button>
+      <button class="tab" role="tab" id="tab-gram" aria-selected="false" aria-controls="p-gram">Grammar</button>
+    </div>
+  </div>
+
+  <!-- DRILL -->
+  <div class="panel" id="p-drill" role="tabpanel">
+    <div class="card task-head">
+      <span class="tnum">Unit 1 · всё вместе</span>
+      <h1>to be и пять времён</h1>
+      <p>Present Simple, Present Continuous, Past Simple, Past Continuous, Present Perfect. Впишите в пропуск <b>только недостающие слова</b> и нажмите <b>Проверить</b> (или Enter). Сокращения можно: I'm, isn't, didn't. Сомневаетесь — загляните во вкладку <b>Grammar</b>.</p>
+    </div>
+    <div id="drillTasks" style="display:flex;flex-direction:column;gap:16px"></div>
+
+    <div class="result" id="resultBox">
+      <span class="voice" id="resTitle">Итог</span>
+      <p id="resText"></p>
+    </div>
+    <div class="card">
+      <h2 style="font-size:24px">Отправьте результат Артёму</h2>
+      <p>Когда пройдёте задания, отправьте результат Артёму в Телеграм. Он увидит, где были ошибки, и разберёт их с вами на занятии.</p>
+      <p class="sendnote" id="sendStatus"></p>
+      <a class="black-btn" id="sendBtn" href="https://t.me/share/url" target="_blank" rel="noopener">Отправить в Телеграм</a>
+      <button class="pill" id="copyBtn" style="align-self:flex-start">Скопировать результат</button>
+      <p class="sendnote" id="copyStatus" aria-live="polite"></p>
+    </div>
+    <button class="black-btn" id="resetBtn">Пройти задания заново</button>
+  </div>
+
+  <!-- GRAMMAR -->
+  <div class="panel" id="p-gram" role="tabpanel" hidden>
+    <div class="card rule"><h3>to be</h3>
+      <p class="what">Кто, какой, где.</p>
+      <div class="form">am / is / are · was / were</div>
+      <p class="ex">I'm tired. She was at home.<span>Я устал. Она была дома.</span></p>
+      <p class="trap"><b>Ловушка.</b> Не «I am agree», а <b>I agree</b>. Agree — глагол, to be с ним не нужен.</p>
+    </div>
+    <div class="card rule"><h3>Present Simple</h3>
+      <p class="what">Обычно, регулярно, факты.</p>
+      <div class="form">I work · she works · I don't work · Do you work?</div>
+      <p class="mark">Подсказки: usually, every day, often, sometimes</p>
+      <p class="ex">I work from home. She doesn't drink coffee.<span>Я работаю из дома. Она не пьёт кофе.</span></p>
+    </div>
+    <div class="card rule"><h3>Present Continuous</h3>
+      <p class="what">Прямо сейчас, временно, в эти дни.</p>
+      <div class="form">am / is / are + глагол-ing</div>
+      <p class="mark">Подсказки: now, right now, these days</p>
+      <p class="ex">I'm driving. She's living with her parents right now.<span>Я за рулём. Она сейчас живёт у родителей.</span></p>
+      <p class="trap"><b>Ловушка.</b> Глаголы know, understand, like, want, need, taste обычно не ставим в Continuous: <b>I know</b>, а не I'm knowing.</p>
+    </div>
+    <div class="card rule"><h3>Past Simple</h3>
+      <p class="what">Что случилось в прошлом, часто с указанием когда.</p>
+      <div class="form">I worked · I went · I didn't go · Did you go?</div>
+      <p class="mark">Подсказки: yesterday, last week, ago, in 2020</p>
+      <p class="ex">I lost my keys yesterday.<span>Я вчера потерял ключи.</span></p>
+    </div>
+    <div class="card rule"><h3>Past Continuous</h3>
+      <p class="what">Был в процессе в какой-то момент в прошлом.</p>
+      <div class="form">was / were + глагол-ing</div>
+      <p class="mark">Подсказки: while, at 8 last night, when (в другой части фразы — Past Simple)</p>
+      <p class="ex">I was cooking when you called.<span>Я готовил, когда ты позвонил.</span></p>
+    </div>
+    <div class="card rule"><h3>Present Perfect</h3>
+      <p class="what">Результат важен сейчас; опыт в жизни, без даты; началось в прошлом и длится до сих пор.</p>
+      <div class="form">have / has + третья форма</div>
+      <p class="mark">Подсказки: ever, never (ни разу в жизни), already, yet, just, since, for</p>
+      <p class="ex">I've lost my keys. Have you ever been to Japan?<span>Я потерял ключи. Ты когда-нибудь был в Японии?</span></p>
+      <p class="trap"><b>Ловушка.</b> Если сказано, когда именно это было (yesterday, last year, in 2020, two days ago), нужен Past Simple: не «I have seen him yesterday», а <b>I saw him yesterday</b>. В американском английском с already, just и yet часто ставят и Past Simple: I already saw it.</p>
+    </div>
+  </div>
+
+  <footer class="foot"><span>Индивидуальные занятия · Unit 1</span><a href="https://t.me/BezUchebnika" target="_blank" rel="noopener">BezUchebnika</a></footer>
+</div>
+
+<script>
+(function(){
+// ---------- DATA ----------
+// Gap syntax: {hint} in text. a: accepted answers per gap. w: wide input. note: shown after check.
+var TASKS=[
+{id:'t2',title:'Present Simple или Present Continuous',items:[
+ ["I usually {drink} coffee, but today I {drink} tea.",[["drink"],["am drinking"]]],
+ ["Shh! The baby {sleep}.",[["is sleeping"]]],
+ ["She {not / eat} meat. She's a vegetarian.",[["does not eat"]]],
+ ["Where {you / go}? Can I come with you?",[["are you going"]]],
+ ["My brother {live} in Berlin, but this month he {stay} with us.",[["lives"],["is staying"]]],
+ ["What {you / do}? — I'm a designer.",[["do you do"]]],
+ ["What {you / do}? — I'm looking for my keys.",[["are you doing"]]],
+ ["He {work} from home on Fridays.",[["works"]]],
+ ["Look! It {snow}!",[["is snowing"]]],
+ ["I {not / understand} what you mean.",[["do not understand"]]],
+ ["Why {you / laugh}? What's so funny?",[["are you laughing"]]],
+ ["We {not / watch} TV much. We mostly {watch} YouTube.",[["do not watch"],["watch"]]],
+ ["I can't talk right now. I {drive}.",[["am driving"]]],
+ ["My kids {grow up} so fast.",[["are growing up","grow up"]]]
+]},
+{id:'t3',title:'Past Simple или Past Continuous',items:[
+ ["I {walk} home when it {start} to rain.",[["was walking"],["started"]]],
+ ["What {you / do} at nine last night? I called you.",[["were you doing"]]],
+ ["She {meet} her husband while she {travel} in Italy.",[["met"],["was traveling","was travelling"]]],
+ ["We {watch} a movie when the power {go} out.",[["were watching"],["went"]]],
+ ["I {not / hear} you. I {listen} to music.",[["did not hear"],["was listening"]]],
+ ["Yesterday I {get up} at seven, {have} breakfast and {go} to work.",[["got up"],["had"],["went"]]],
+ ["When I {open} the door, the dog {sleep} on my bed.",[["opened"],["was sleeping"]]],
+ ["He {cut} his finger while he {cook} dinner.",[["cut"],["was cooking"]]],
+ ["I {see} Anna yesterday. She {wear} a crazy yellow coat.",[["saw"],["was wearing","wore"]]],
+ ["The phone {ring} three times, but I {not / answer}.",[["rang"],["did not answer"]]],
+ ["Sorry, what did you say? I {not / listen}.",[["was not listening"]]],
+ ["While we {wait} for the bus, we {talk} about the trip.",[["were waiting"],["were talking","talked"]]],
+ ["This time last year I {live} in Kazan.",[["was living","lived"]]]
+]},
+{id:'t4',title:'Past Simple или Present Perfect',items:[
+ ["I {lose} my keys. I can't get into the house!",[["have lost","lost"]],"Результат сейчас: I've lost. В американском английском часто просто I lost."],
+ ["I {lose} my keys yesterday, but then I {find} them in my bag.",[["lost"],["found"]]],
+ ["{you / ever / be} to Japan?",[["have you ever been"]]],
+ ["She {never / try} sushi.",[["has never tried"]]],
+ ["When {you / start} learning English?",[["did you start"]]],
+ ["I {not / finish} the report yet.",[["have not finished"]]],
+ ["{you / see} the game last night?",[["did you see"]]],
+ ["I {know} him for ten years. We're still best friends.",[["have known"]]],
+ ["They {move} to Spain in 2022.",[["moved"]]],
+ ["How many countries {you / visit} in your life?",[["have you visited","have you been to"]]],
+ ["I {talk} to her this morning. She's fine.",[["talked","have talked"]],"Чаще talked. В британском, если утро ещё не кончилось, можно I've talked."],
+ ["This is the best coffee I {ever / have}.",[["have ever had"]]],
+ ["He {live} here since 2019.",[["has lived","has been living"]]],
+ ["I {already / see} this movie. Let's watch something else.",[["have already seen","already saw"]],"I've already seen. В американском английском часто I already saw, это не ошибка."]
+]},
+{id:'mix',title:'Всё вперемешку',hint:'Тут есть все времена и to be. Сначала решите, какое время нужно, потом пишите.',items:[
+ ["Where {you / be} yesterday? I called you twice.",[["were you"]]],
+ ["{she / speak} English? — Yes, really well.",[["does she speak"]]],
+ ["We {go} to Turkey last summer.",[["went"]]],
+ ["It {not / be} my fault!",[["is not","was not"]]],
+ ["{you / sleep} well last night?",[["did you sleep"]]],
+ ["Who {write} this song? It's so good!",[["wrote"]]],
+ ["{your parents / be} from Moscow?",[["are your parents"]]],
+ ["This soup {taste} amazing.",[["tastes"]]],
+ ["The party last night {be} amazing. Thanks for inviting me!",[["was"]]],
+ ["Where {you / go} on vacation last summer?",[["did you go"]]],
+ ["They {not / be} ready yet.",[["are not"]]],
+ ["I {not / be} at work on Monday. I was sick.",[["was not"]]],
+ ["{it / be} cold in Spain last winter?",[["was it"]]],
+ ["How old {you / be} when you moved here?",[["were you"]]],
+ ["There {be} so many people at the concert last night.",[["were"]]],
+ ["Don't worry, we {be} almost there.",[["are"]]]
+]},
+{id:'t5',title:'Всё вместе: история Веры',story:true,items:[
+ ["Hi! I {be} Vera. I {live} in Kazan, and I {not / cook} much. But last month I {invite} six friends over for dinner.",[["am"],["live","am living"],["do not cook"],["invited"]]],
+ ["While I {make} the sauce, my mom {call}. We {talk} for twenty minutes, and I completely {forget} about the stove.",[["was making"],["called"],["talked","were talking"],["forgot"]]],
+ ["When my friends {arrive}, the whole apartment {smell} like smoke. \"{something / burn}?\" someone {ask}. Yes. It {be} our dinner.",[["arrived"],["smelled","smelt"],["is something burning","did something burn","has something burned","has something burnt"],["asked"],["was"]]],
+ ["We {order} Chinese food, and honestly, it {be} a great night. Since then, I {take} three cooking classes. Right now I {make} dinner for my friends again. I {never / feel} this confident in the kitchen before.",[["ordered"],["was"],["have taken"],["am making"],["have never felt"]]]
+]},
+{id:'t6',title:'Задайте вопрос к ответу',wide:true,hint:'Слово в скобках подсказывает, с чего начать вопрос. Время берите из ответа.',items:[
+ ["{Where}? — I live in Kazan.",[["where do you live"]]],
+ ["{What}? — I'm making dinner.",[["what are you doing","what are you making"]]],
+ ["{Where} yesterday? — I was at my mom's.",[["where were you"]]],
+ ["{What} last weekend? — I went to the mountains.",[["what did you do"]]],
+ ["{ever}? — Yes, I've been to London twice.",[["have you ever been to london"]]],
+ ["{How long}? — I've known her since school.",[["how long have you known her"]]],
+ ["{What} when I called? — I was taking a shower.",[["what were you doing"]]],
+ ["{How often}? — I go to the gym three times a week.",[["how often do you go to the gym"]]],
+ ["{Why} so tired yesterday? — Because I didn't sleep at all.",[["why were you"]]],
+ ["{Who}? — I'm talking to my boss.",[["who are you talking to"]]],
+ ["{When}? — We moved here in 2020.",[["when did you move here"]]],
+ ["{What time}? — She usually gets up at seven.",[["what time does she usually get up","what time does she get up"]]]
+]}
+];
+// Find the error: words, indexes of wrong words, corrected sentence, note
+var ERRS=[
+ ["I am agree with you.",[1],"I agree with you."],
+ ["She don't like coffee.",[1],"She doesn't like coffee."],
+ ["Where you were yesterday?",[1,2],"Where were you yesterday?"],
+ ["I have seen him yesterday.",[1,2,4],"I saw him yesterday. (Или без yesterday: I've seen him.)"],
+ ["He is knowing the answer.",[1,2],"He knows the answer."],
+ ["Did you went to the party?",[0,2],"Did you go to the party? (Можно и разговорное You went to the party?)"],
+ ["I'm from Russia. I born in Omsk.",[3,4],"I was born in Omsk."],
+ ["What you are doing?",[1,2],"What are you doing?"],
+ ["She is work in a bank.",[1,2],"She works in a bank. (Можно She's working in a bank, если это временно.)"],
+ ["I am not understand.",[1,2],"I don't understand."],
+ ["Yesterday I am very tired.",[0,2],"Yesterday I was very tired. (Или Today I'm very tired.)"],
+ ["I live here since 2020.",[1],"I've lived here since 2020. (Можно I've been living.)"],
+ ["I have been in Paris last year.",[1,2,5,6],"I was in Paris last year. (Можно I went to Paris last year. Или без last year: I've been to Paris.)"],
+ ["When I was walking home, I was meeting Anna.",[6,7],"When I was walking home, I met Anna."]
+];
+
+// ---------- STATE ----------
+var KEY='bu_ind_unit1_v2',st={a:{},c:{},e:{},p:{}};
+try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.a){st=s;st.p=st.p||{};}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+
+// ---------- CHECKING ----------
+function canon(x){
+  x=(x||'').toLowerCase().replace(/[\u2019\u2018`]/g,"'").replace(/[.,!?"«»:;—–]/g,' ');
+  x=x.replace(/\bwon't\b/g,'will not').replace(/\bcan't\b/g,'can not').replace(/\bcannot\b/g,'can not')
+     .replace(/n't\b/g,' not').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'ve\b/g,' have')
+     .replace(/'ll\b/g,' will').replace(/'s\b/g," 's");
+  return x.split(/\s+/).filter(Boolean);
+}
+function same(inp,ans){
+  var a=canon(inp),b=canon(ans);if(a.length!==b.length||!a.length)return false;
+  for(var i=0;i<a.length;i++){
+    if(a[i]===b[i])continue;
+    if(a[i]==="'s"&&(b[i]==='is'||b[i]==='has'))continue;
+    return false;
+  }
+  return true;
+}
+function isOk(val,accepted){return accepted.some(function(x){return same(val,x);});}
+
+// ---------- RENDER DRILL ----------
+var total=0;
+function gapCount(){var n=0;TASKS.forEach(function(t){t.items.forEach(function(it){n+=it[1].length;});});return n+ERRS.length;}
+total=gapCount();
+
+function renderDrill(){
+  var box=document.getElementById('drillTasks');box.innerHTML='';
+  TASKS.forEach(function(t,ti){
+    var head=document.createElement('div');head.className='card task-head';
+    head.innerHTML='<span class="tnum">Задание '+(ti+1)+'</span><h2>'+t.title+'</h2>'+(t.hint?'<p>'+t.hint+'</p>':(t.story?'<p>Тут перемешаны все времена. Заполните, проверьте, потом прочитайте историю вслух целиком.</p>':''));
+    box.appendChild(head);
+    var card=document.createElement('div');card.className='card'+(t.story?' story':'');
+    var list=document.createElement('div');list.className='items';
+    t.items.forEach(function(it,ii){list.appendChild(renderItem(t,it,ti,ii));});
+    card.appendChild(list);box.appendChild(card);
+  });
+  // Task 7: find the error
+  var head=document.createElement('div');head.className='card task-head';
+  head.innerHTML='<span class="tnum">Задание 7</span><h2>Найдите ошибку</h2><p>Самые частые ошибки русскоговорящих. В каждом предложении одна ошибка: <b>нажмите на неправильное слово</b>. Потом скажите правильный вариант вслух.</p>';
+  box.appendChild(head);
+  var card=document.createElement('div');card.className='card';var list=document.createElement('div');list.className='items';
+  ERRS.forEach(function(er,i){list.appendChild(renderErr(er,i));});
+  card.appendChild(list);box.appendChild(card);
+}
+
+function renderItem(t,it,ti,ii){
+  var id=t.id+'_'+ii,wrap=document.createElement('div');wrap.className='item';
+  var line=document.createElement(t.story?'p':'div');line.className='line';
+  var gi=0,inputs=[];
+  var html=(t.story?'':'<span class="n">'+(ii+1)+'</span>')+escapeHtml(it[0]).replace(/\{([^}]+)\}/g,function(m,h){
+    var k=gi++;return '<span class="base">('+h+')</span> <input class="gi'+(t.wide?' wide':'')+'" data-k="'+k+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Пропуск: '+h+'">';
+  });
+  line.innerHTML=html;wrap.appendChild(line);
+  inputs=[].slice.call(line.querySelectorAll('input'));
+  var row=document.createElement('div');row.className='row';
+  var btn=document.createElement('button');btn.className='chk';btn.textContent='Проверить';
+  row.appendChild(btn);wrap.appendChild(row);
+  var fb=document.createElement('div');fb.className='fb';fb.hidden=true;wrap.appendChild(fb);
+  var saved=st.a[id]||[];
+  inputs.forEach(function(inp,k){
+    inp.value=saved[k]||'';
+    inp.addEventListener('input',function(){st.a[id]=inputs.map(function(x){return x.value;});save();});
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();if(k<inputs.length-1)inputs[k+1].focus();else check();}});
+  });
+  function check(){
+    if(inputs.some(function(x){return !x.value.trim();})){var empty=inputs.filter(function(x){return !x.value.trim();})[0];empty.focus();return;}
+    st.a[id]=inputs.map(function(x){return x.value;});st.c[id]=true;save();show();progress();
+    var nx=nextInput(wrap);if(nx)nx.focus({preventScroll:false});
+  }
+  function show(){
+    var allOk=true,lines=[];
+    inputs.forEach(function(inp,k){
+      inp.readOnly=true;var ok=isOk(inp.value,it[1][k]);inp.classList.add(ok?'ok':'bad');
+      if(!ok){allOk=false;}
+    });
+    btn.hidden=true;
+    var corr=it[1].map(function(a){return a[0];});
+    var alts=[];it[1].forEach(function(a,k){var typed=inputs[k].value;a.forEach(function(x,j){if(j>0&&!same(typed,x))alts.push(x);});if(isOk(typed,a)&&!same(typed,a[0]))alts.push(a[0]);});alts=alts.map(function(x){return t.wide?x.charAt(0).toUpperCase()+x.slice(1):x;});
+    if(allOk){fb.className='fb good';fb.innerHTML='<b>Верно!</b>'+(alts.length?'<span>Можно и так: '+alts.join(', ')+'</span>':'')+(it[2]?'<span>'+it[2]+'</span>':'');}
+    else{fb.className='fb';fb.innerHTML='Верно: <b>'+corr.join(' … ')+'</b>'+(alts.length?'<span>Можно и так: '+alts.join(', ')+'</span>':'')+(it[2]?'<span>'+it[2]+'</span>':'');}
+    fb.hidden=false;
+  }
+  btn.onclick=check;
+  if(st.c[id])show();
+  return wrap;
+}
+function nextInput(fromEl){
+  var all=[].slice.call(document.querySelectorAll('#drillTasks input.gi:not([readonly])'));
+  return all.filter(function(x){return fromEl.compareDocumentPosition(x)&Node.DOCUMENT_POSITION_FOLLOWING;})[0];
+}
+function renderErr(er,i){
+  var id='e'+i,wrap=document.createElement('div');wrap.className='item';
+  var words=er[0].split(' ');
+  var row=document.createElement('div');row.className='err';
+  row.innerHTML='<span class="n" style="align-self:center">'+(i+1)+'</span>';
+  var fb=document.createElement('div');fb.className='fb';fb.hidden=true;
+  var btns=words.map(function(w,j){var b=document.createElement('button');b.className='wd';b.textContent=w;b.onclick=function(){if(st.e[id]!=null)return;st.e[id]=j;save();show();progress();};row.appendChild(b);return b;});
+  function show(){
+    var pick=st.e[id],ok=er[1].indexOf(pick)>-1;
+    btns.forEach(function(b,j){b.disabled=true;if(j===pick)b.classList.add(ok?'ok':'bad');else if(er[1].indexOf(j)>-1)b.classList.add('show');});
+    fb.className='fb'+(ok?' good':'');fb.innerHTML=(ok?'<b>Верно!</b> ':'Ошибка в другом месте. ')+'Правильно: <b>'+er[2]+'</b>';fb.hidden=false;
+  }
+  wrap.appendChild(row);wrap.appendChild(fb);
+  if(st.e[id]!=null)show();
+  return wrap;
+}
+function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+// ---------- PROGRESS & RESULT ----------
+function build(text,vals,acc,wrong,right){
+  // every gap gets the student's answer; wrong ones in CAPITALS (in the right version: the correct answer in CAPITALS)
+  var j=0;
+  return text.replace(/\{([^}]+)\}/g,function(){var n=j++,typed=(vals[n]||'').trim();
+    if(wrong.indexOf(n)<0)return '\u0001'+typed+'\u0002';
+    return '\u0001'+(right?acc[n][0]:typed).toUpperCase()+'\u0003\u0002';});
+}
+function pick(s,story){
+  // in the story keep only the sentences with a mistake
+  s=s.replace(/a\.m\./g,'a\u0004m\u0004');
+  if(story){var parts=s.match(/[^.!?]+[.!?]+["\u00bb]?\s*/g)||[s];s=parts.filter(function(p){return p.indexOf('\u0003')>-1;}).join('');}
+  return s.replace(/[\u0001\u0002\u0003]/g,'').replace(/\u0004/g,'.').replace(/\s+(['\u2019](m|s|re|ve|ll|d|t)\b)/gi,'$1').trim();
+}
+function stats(){
+  var done=0,ok=0,errs=[];
+  TASKS.forEach(function(t,ti){t.items.forEach(function(it,ii){
+    var id=t.id+'_'+ii;if(!st.c[id])return;var v=st.a[id]||[],wrong=[];
+    it[1].forEach(function(acc,k){done++;if(isOk(v[k],acc))ok++;else wrong.push(k);});
+    if(wrong.length)errs.push('Задание '+(ti+1)+(t.story?', история':', №'+(ii+1))+'\nОтвет: '+pick(build(it[0],v,it[1],wrong,false),t.story)+'\nВерно: '+pick(build(it[0],v,it[1],wrong,true),t.story));
+  });});
+  ERRS.forEach(function(er,i){var p=st.e['e'+i];if(p==null)return;done++;if(er[1].indexOf(p)>-1)ok++;else errs.push('Задание 7, №'+(i+1)+' (найти ошибку)\nПредложение: '+er[0]+'\nНажато: '+er[0].split(' ')[p].toUpperCase()+'\nВерно: '+er[2]);});
+  return {done:done,ok:ok,errs:errs};
+}
+function resultText(){
+  var r=stats();var t='Сделано '+r.done+' из '+total+', верно '+r.ok+'.';
+  if(r.errs.length)t+='\nОшибок: '+r.errs.length+'. Где ошибка — БОЛЬШИМИ буквами.\n\n'+r.errs.map(function(e,i){return (i+1)+') '+e;}).join('\n\n');
+  else if(r.done)t+='\nБез ошибок.';
+  return t;
+}
+function progress(){
+  var r=stats();
+  document.getElementById('count').textContent=r.done+' из '+total;
+  document.getElementById('fill').style.width=(r.done/total*100)+'%';
+  document.getElementById('resTitle').textContent=r.done===total?'Готово! Верно '+r.ok+' из '+total:'Пройдено '+r.done+' из '+total;
+  document.getElementById('resText').innerHTML=r.done?('Верно: <span class="scap">'+r.ok+'</span> · ошибок: <span class="scap">'+(r.done-r.ok)+'</span>. Ошибки попадут в результат для Артёма.'):'Начните с задания 1.';
+  var head='Unit 1, индивидуальные занятия BezUchebnika';
+  document.getElementById('sendBtn').href='https://t.me/share/url?url='+encodeURIComponent(head)+'&text='+encodeURIComponent('\n'+resultText());
+  document.getElementById('sendStatus').textContent=r.done<total?'Пройдено '+r.done+' из '+total+'. Можно отправить и частично.':'Всё пройдено, можно отправлять.';
+}
+document.getElementById('copyBtn').onclick=function(){
+  var t='Unit 1, индивидуальные занятия BezUchebnika\n'+resultText(),cs=document.getElementById('copyStatus');
+  function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');cs.textContent='Скопировано. Вставьте в чат с Артёмом.';}catch(e){cs.textContent='Не получилось скопировать.';}ta.remove();}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){cs.textContent='Скопировано. Вставьте в чат с Артёмом.';},fallback);}else fallback();
+};
+var armed=false,rb=document.getElementById('resetBtn');rb.onclick=function(){if(!armed){armed=true;rb.textContent='Точно стереть все ответы? Нажмите ещё раз';setTimeout(function(){armed=false;rb.textContent='Пройти задания заново';},4000);return;}armed=false;rb.textContent='Пройти задания заново';st={a:{},c:{},e:{},p:{}};save();renderDrill();progress();window.scrollTo({top:0,behavior:'smooth'});};
+
+
+
+// ---------- TABS ----------
+var tabs=[['tab-drill','p-drill'],['tab-gram','p-gram']];
+function showTab(id){tabs.forEach(function(t){var on=t[0]===id;document.getElementById(t[0]).setAttribute('aria-selected',on);document.getElementById(t[1]).hidden=!on;});try{localStorage.setItem(KEY+'_tab',id);}catch(e){}window.scrollTo({top:0});}
+tabs.forEach(function(t){document.getElementById(t[0]).onclick=function(){showTab(t[0]);};});
+
+renderDrill();progress();
+try{var lt=localStorage.getItem(KEY+'_tab');if(lt&&document.getElementById(lt))showTab(lt);}catch(e){}
+})();
+</script>
+</body>
+</html>
