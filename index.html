@@ -163,7 +163,7 @@ table.sample td:first-child{color:#6B7480;width:38%}
       <div class="form">am / is / are + глагол-ing</div>
       <p class="mark">Подсказки: now, right now, these days</p>
       <p class="ex">I'm driving. She's living with her parents right now.<span>Я за рулём. Она сейчас живёт у родителей.</span></p>
-      <p class="trap"><b>Ловушка.</b> Глаголы know, understand, like, want, need, taste обычно не ставим в Continuous: <b>I know</b>, а не I'm knowing.</p>
+      <p class="trap"><b>Ловушка.</b> Глаголы know, understand, like, want, need, taste (в значении «на вкус») обычно не ставим в Continuous: <b>I know</b>, а не I'm knowing.</p>
     </div>
     <div class="card rule"><h3>Past Simple</h3>
       <p class="what">Что случилось в прошлом, часто с указанием когда.</p>
@@ -172,15 +172,15 @@ table.sample td:first-child{color:#6B7480;width:38%}
       <p class="ex">I lost my keys yesterday.<span>Я вчера потерял ключи.</span></p>
     </div>
     <div class="card rule"><h3>Past Continuous</h3>
-      <p class="what">Был в процессе в какой-то момент в прошлом.</p>
+      <p class="what">Действие шло (было в процессе) в какой-то момент в прошлом.</p>
       <div class="form">was / were + глагол-ing</div>
-      <p class="mark">Подсказки: while, at 8 last night, when (в другой части фразы — Past Simple)</p>
+      <p class="mark">Подсказки: while, at 8 last night. Часто вместе с when: после when обычно Past Simple (короткое действие), в другой части — Past Continuous.</p>
       <p class="ex">I was cooking when you called.<span>Я готовил, когда ты позвонил.</span></p>
     </div>
     <div class="card rule"><h3>Present Perfect</h3>
       <p class="what">Результат важен сейчас; опыт в жизни, без даты; началось в прошлом и длится до сих пор.</p>
       <div class="form">have / has + третья форма</div>
-      <p class="mark">Подсказки: ever, never (ни разу в жизни), already, yet, just, since, for</p>
+      <p class="mark">Подсказки: ever, never (ни разу в жизни), already, yet, just, since, for (если длится до сих пор)</p>
       <p class="ex">I've lost my keys. Have you ever been to Japan?<span>Я потерял ключи. Ты когда-нибудь был в Японии?</span></p>
       <p class="trap"><b>Ловушка.</b> Если сказано, когда именно это было (yesterday, last year, in 2020, two days ago), нужен Past Simple: не «I have seen him yesterday», а <b>I saw him yesterday</b>. В американском английском с already, just и yet часто ставят и Past Simple: I already saw it.</p>
     </div>
@@ -208,7 +208,7 @@ var TASKS=[
  ["Why {you / laugh}? What's so funny?",[["are you laughing"]]],
  ["We {not / watch} TV much. We mostly {watch} YouTube.",[["do not watch"],["watch"]]],
  ["I can't talk right now. I {drive}.",[["am driving"]]],
- ["My kids {grow up} so fast.",[["are growing up","grow up"]]]
+ ["My kids {grow up} so fast.",[["are growing up","grow up"]],"Чаще My kids are growing up so fast: процесс идёт сейчас. Present Simple тоже звучит, так говорят о детях вообще."]
 ]},
 {id:'t3',title:'Past Simple или Past Continuous',items:[
  ["I {walk} home when it {start} to rain.",[["was walking"],["started"]]],
@@ -216,7 +216,7 @@ var TASKS=[
  ["She {meet} her husband while she {travel} in Italy.",[["met"],["was traveling","was travelling"]]],
  ["We {watch} a movie when the power {go} out.",[["were watching"],["went"]]],
  ["I {not / hear} you. I {listen} to music.",[["did not hear"],["was listening"]]],
- ["Yesterday I {get up} at seven, {have} breakfast and {go} to work.",[["got up"],["had"],["went"]]],
+ ["Yesterday I {get up} at seven, {have} breakfast, and {go} to work.",[["got up"],["had"],["went"]]],
  ["When I {open} the door, the dog {sleep} on my bed.",[["opened"],["was sleeping"]]],
  ["He {cut} his finger while he {cook} dinner.",[["cut"],["was cooking"]]],
  ["I {see} Anna yesterday. She {wear} a crazy yellow coat.",[["saw"],["was wearing","wore"]]],
@@ -231,7 +231,7 @@ var TASKS=[
  ["{you / ever / be} to Japan?",[["have you ever been"]]],
  ["She {never / try} sushi.",[["has never tried"]]],
  ["When {you / start} learning English?",[["did you start"]]],
- ["I {not / finish} the report yet.",[["have not finished"]]],
+ ["I {not / finish} the report yet.",[["have not finished","did not finish"]],"Надёжнее I haven't finished. В американском разговорном можно и I didn't finish yet."],
  ["{you / see} the game last night?",[["did you see"]]],
  ["I {know} him for ten years. We're still best friends.",[["have known"]]],
  ["They {move} to Spain in 2022.",[["moved"]]],
@@ -241,7 +241,7 @@ var TASKS=[
  ["He {live} here since 2019.",[["has lived","has been living"]]],
  ["I {already / see} this movie. Let's watch something else.",[["have already seen","already saw"]],"I've already seen. В американском английском часто I already saw, это не ошибка."]
 ]},
-{id:'mix',title:'Всё вперемешку',hint:'Тут есть все времена и to be. Сначала решите, какое время нужно, потом пишите.',items:[
+{id:'mix',title:'Всё вперемешку',hint:'Тут Present Simple, Past Simple и to be вперемешку. Сначала решите, какое время нужно, потом пишите.',items:[
  ["Where {you / be} yesterday? I called you twice.",[["were you"]]],
  ["{she / speak} English? — Yes, really well.",[["does she speak"]]],
  ["We {go} to Turkey last summer.",[["went"]]],
@@ -249,10 +249,10 @@ var TASKS=[
  ["{you / sleep} well last night?",[["did you sleep"]]],
  ["Who {write} this song? It's so good!",[["wrote"]]],
  ["{your parents / be} from Moscow?",[["are your parents"]]],
- ["This soup {taste} amazing.",[["tastes"]]],
- ["The party last night {be} amazing. Thanks for inviting me!",[["was"]]],
+ ["Mmm! This soup {taste} amazing.",[["tastes"]]],
+ ["The party last night {be} so much fun. Thanks for inviting me!",[["was"]]],
  ["Where {you / go} on vacation last summer?",[["did you go"]]],
- ["They {not / be} ready yet.",[["are not"]]],
+ ["Wait a minute. They {not / be} ready yet.",[["are not"]]],
  ["I {not / be} at work on Monday. I was sick.",[["was not"]]],
  ["{it / be} cold in Spain last winter?",[["was it"]]],
  ["How old {you / be} when you moved here?",[["were you"]]],
@@ -265,18 +265,18 @@ var TASKS=[
  ["When my friends {arrive}, the whole apartment {smell} like smoke. \"{something / burn}?\" someone {ask}. Yes. It {be} our dinner.",[["arrived"],["smelled","smelt"],["is something burning","did something burn","has something burned","has something burnt"],["asked"],["was"]]],
  ["We {order} Chinese food, and honestly, it {be} a great night. Since then, I {take} three cooking classes. Right now I {make} dinner for my friends again. I {never / feel} this confident in the kitchen before.",[["ordered"],["was"],["have taken"],["am making"],["have never felt"]]]
 ]},
-{id:'t6',title:'Задайте вопрос к ответу',wide:true,hint:'Слово в скобках подсказывает, с чего начать вопрос. Время берите из ответа.',items:[
+{id:'t6',title:'Задайте вопрос к ответу',wide:true,hint:'Слово в скобках подсказывает, с чего начать вопрос или какое слово в нём нужно. Время берите из ответа.',items:[
  ["{Where}? — I live in Kazan.",[["where do you live"]]],
- ["{What}? — I'm making dinner.",[["what are you doing","what are you making"]]],
+ ["{What}? — I'm making dinner.",[["what are you doing","what are you making","what are you cooking"]]],
  ["{Where} yesterday? — I was at my mom's.",[["where were you"]]],
  ["{What} last weekend? — I went to the mountains.",[["what did you do"]]],
- ["{ever}? — Yes, I've been to London twice.",[["have you ever been to london"]]],
+ ["{ever}? — Yes, I've been to London twice.",[["have you ever been to london","have you ever visited london"]]],
  ["{How long}? — I've known her since school.",[["how long have you known her"]]],
  ["{What} when I called? — I was taking a shower.",[["what were you doing"]]],
- ["{How often}? — I go to the gym three times a week.",[["how often do you go to the gym"]]],
+ ["{How often}? — I go to the gym three times a week.",[["how often do you go to the gym","how often do you go"]]],
  ["{Why} so tired yesterday? — Because I didn't sleep at all.",[["why were you"]]],
- ["{Who}? — I'm talking to my boss.",[["who are you talking to"]]],
- ["{When}? — We moved here in 2020.",[["when did you move here"]]],
+ ["{Who}? — I'm talking to my boss.",[["who are you talking to","who are you talking with"]]],
+ ["{When}? — We moved here in 2020.",[["when did you move here","when did you move"]]],
  ["{What time}? — She usually gets up at seven.",[["what time does she usually get up","what time does she get up"]]]
 ]}
 ];
@@ -285,11 +285,11 @@ var ERRS=[
  ["I am agree with you.",[1],"I agree with you."],
  ["She don't like coffee.",[1],"She doesn't like coffee."],
  ["Where you were yesterday?",[1,2],"Where were you yesterday?"],
- ["I have seen him yesterday.",[1,2,4],"I saw him yesterday. (Или без yesterday: I've seen him.)"],
+ ["I have seen him yesterday.",[1,2,4],"I saw him yesterday. (Или без yesterday: I've just seen him.)"],
  ["He is knowing the answer.",[1,2],"He knows the answer."],
  ["Did you went to the party?",[0,2],"Did you go to the party? (Можно и разговорное You went to the party?)"],
  ["I'm from Russia. I born in Omsk.",[3,4],"I was born in Omsk."],
- ["She is work in a bank.",[1,2],"She works in a bank. (Можно She's working in a bank, если это временно.)"],
+ ["She is work in a bank.",[1,2],"She works at a bank. (Можно She's working at a bank, если это временно.)"],
  ["Yesterday I am very tired.",[0,2],"Yesterday I was very tired. (Или Today I'm very tired.)"],
  ["I live here since 2020.",[1],"I've lived here since 2020. (Можно I've been living.)"]
 ];
